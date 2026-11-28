@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Progress · Cloud & AI Classroom</title>
+  <link rel="stylesheet" href="/progress.css">
+  <script src="/progress.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to classroom</a>
+  <header class="site-header">
+    <a class="brand" href="/progress"><span class="brand-mark" aria-hidden="true">C</span><span>Cloud & AI<span class="brand-sub">YOUR CLASSROOM</span></span></a>
+    <nav aria-label="Classroom navigation">
+      <a href="/progress" aria-current="page">My progress</a>
+      <a href="https://www.notion.so/4262e77e177a815f9bbce649b6ac996e" target="_blank" rel="noopener">Lessons ↗</a>
+      <a href="/">AZ-104 practice</a>
+      <button id="signOut" class="text-button" hidden>Sign out</button>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="intro">
+      <p class="eyebrow">LEARN · BUILD · TEST · EXPLAIN · IMPROVE</p>
+      <h1>Your next clear step.</h1>
+      <p class="lead">Build confidence through work you can explain. Progress follows demonstrated skills, at a pace you can sustain.</p>
+    </section>
+    <p id="notice" class="notice" role="status" aria-live="polite"></p>
+    <section id="login" class="login-card">
+      <span class="small-label">WELCOME BACK</span>
+      <h2>Open your learning record</h2>
+      <p>Use your private practice code. Your work stays separate from shared examples.</p>
+      <form id="loginForm">
+        <label for="accessCode">Practice code</label>
+        <input id="accessCode" type="password" autocomplete="off" required minlength="24">
+        <button class="primary" type="submit">Continue to my classroom <span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+    <div id="dashboard" hidden>
+      <section class="overview" aria-label="Learning overview">
+        <div><span class="small-label">VERIFIED CHECKPOINTS</span><p id="verifiedCount" class="stat">Not assessed</p><span class="muted">Current pilot</span></div>
+        <div><span class="small-label">HOW YOU ADVANCE</span><p class="stat compact">800 + practical + explanation</p><span class="muted">Essential security requirements must pass</span></div>
+        <div><span class="small-label">YOUR STUDY SPACE</span><p class="stat compact">One focused task at a time</p><span class="muted">Reading ahead never marks a skill complete</span></div>
+      </section>
+      <section id="nextTask" class="next-task"></section>
+      <div class="section-heading"><div><p class="eyebrow">YOUR LEARNING PATH</p><h2>Skills you can demonstrate</h2></div><div class="actions"><button id="exportProgress" class="secondary">Export my record</button><button id="refreshProgress" class="text-button">Refresh</button></div></div>
+      <p class="muted">Azure revision and engineering foundations are separate tracks. The first two assessments are ready; later checkpoints are shown as preparation, not completed work.</p>
+      <section id="checkpointCards" class="checkpoint-grid" aria-label="Checkpoint progress"></section>
+      <section class="quiet-card"><h2>What counts as progress?</h2><div class="three-steps"><div><span>01</span><h3>Know the concept</h3><p>Answer varied questions independently. Familiar or assisted work stays clearly labeled.</p></div><div><span>02</span><h3>Build and validate</h3><p>Show the result, its failure checks, and a link to your sanitized work.</p></div><div><span>03</span><h3>Explain the change</h3><p>Explain your decisions and solve a changed case before mentor verification.</p></div></div></section>
+      <p id="syncStatus" class="footnote"></p>
+    </div>
+    <section id="assessment" class="assessment" hidden aria-label="Knowledge checkpoint">
+      <div class="assessment-top"><div><p class="eyebrow">INDEPENDENT KNOWLEDGE CHECK</p><h2 id="assessmentTitle"></h2></div><span id="clock" class="clock" role="timer" aria-label="Time remaining"></span></div>
+      <p id="questionCount" class="muted"></p>
+      <div id="question"></div>
+      <div class="assessment-actions"><button id="previousQuestion" class="secondary">Previous</button><button id="nextQuestion" class="secondary">Next</button><button id="submitAssessment" class="primary">Submit checkpoint</button></div>
+      <p id="draftStatus" class="footnote" role="status"></p>
+      <button id="leaveAssessment" class="text-button">Save and return to progress</button>
+      <button id="abandonAssessment" class="text-button danger">Abandon this attempt</button>
+    </section>
+    <section id="evidence" class="quiet-card" hidden>
+      <p class="eyebrow">PRACTICAL WORK & UNDERSTANDING</p><h2 id="evidenceTitle"></h2>
+      <p id="practicalInstructions"></p><div class="changed-case"><span class="small-label">CHANGED REQUIREMENT</span><p id="changedPrompt"></p></div>
+      <form id="evidenceForm">
+        <label for="outputJson">Actual structured result — JSON</label><textarea id="outputJson" rows="8" spellcheck="false" required></textarea>
+        <label for="artifactUrl">HTTPS link to sanitized code, test results, or lab evidence</label><input id="artifactUrl" type="url" placeholder="https://github.com/…" required>
+        <label for="explanation">Explain the original result and your validation</label><textarea id="explanation" rows="4" minlength="40" maxlength="12000" required></textarea>
+        <label for="changedAnswer">Explain your solution to the changed requirement</label><textarea id="changedAnswer" rows="4" minlength="40" maxlength="12000" required></textarea>
+        <label for="practicalAssistance">Help used on the practical task</label><select id="practicalAssistance"><option value="independent">Independent — I can demonstrate this myself</option><option value="hint">A hint helped</option><option value="guided">Guided or generated solution</option></select>
+        <p class="footnote">Use synthetic or sanitized evidence. An output match alone does not verify your code or understanding. A mentor reviews the work before advancement.</p>
+        <button class="primary" type="submit">Save evidence for review</button><button id="cancelEvidence" class="text-button" type="button">Back to progress</button>
+      </form>
+    </section>
+    <section id="reviewArea" class="quiet-card" hidden><p class="eyebrow">MENTOR WORKSPACE</p><h2>Practical evidence awaiting review</h2><div id="reviewQueue"></div></section>
+  </main>
+  <footer><span>Cloud & AI Classroom</span><span>Useful work. Clear reasoning. Steady progress.</span></footer>
+</body>
+</html>
