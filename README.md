@@ -39,3 +39,9 @@ Each lab should include:
 ## Current focus
 
 AZ-104 Azure Administrator and hands-on projects that build toward Cloud Engineer / Senior Cloud Engineer / Technical Lead / Solutions Architect roles.
+
+## AI and cloud engineering project thread
+
+Start with [Operations Inventory and Reporting](08-automation/operations-inventory/README.md) and its [placement assessment](08-automation/operations-inventory/assessment.md). The starter contains a project brief and synthetic fixtures; it does not claim a completed application or validated engineering proficiency.
+
+The same inventory components will support an IT Support Knowledge Assistant and an integrated Cloud Operations Platform. Existing governance, identity, networking, monitoring, recovery, and IaC labs remain supporting evidence as they are independently executed and verified.
