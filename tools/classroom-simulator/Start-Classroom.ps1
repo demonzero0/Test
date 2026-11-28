@@ -30,13 +30,27 @@ $pidPath = Join-Path $dataRoot 'Running Classroom.json'
 $running = $null
 if (Test-Path -LiteralPath $pidPath) {
     $saved = Get-Content -LiteralPath $pidPath -Raw | ConvertFrom-Json
-    $candidate = Get-CimInstance Win32_Process -Filter ("ProcessId = " + [int]$saved.ProcessId) -ErrorAction SilentlyContinue
-    if ($candidate -and $candidate.CommandLine -and $candidate.CommandLine.Contains((Join-Path $sourceRoot 'classroom-server.mjs'))) { $running = $candidate }
+    $candidate = Get-Process -Id ([int]$saved.ProcessId) -ErrorAction SilentlyContinue
+    if ($candidate -and $saved.ExecutablePath -eq $nodePath -and $saved.Source -eq $sourceRoot) {
+        try {
+            $started = $candidate.StartTime.ToUniversalTime().ToString('o')
+            if ($candidate.Path -eq $nodePath -and $candidate.ProcessName -eq 'node' -and $started -eq $saved.Started) { $running = $candidate }
+        } catch { $running = $null }
+    }
 }
 if (-not $running) {
     $arguments = @('"' + (Join-Path $sourceRoot 'classroom-server.mjs') + '"', '--config', '"' + $configPath + '"')
     $process = Start-Process -FilePath $nodePath -ArgumentList $arguments -WorkingDirectory $sourceRoot -WindowStyle Hidden -RedirectStandardOutput (Join-Path $dataRoot 'Server Output.log') -RedirectStandardError (Join-Path $dataRoot 'Server Errors.log') -PassThru
-    @{ ProcessId = $process.Id; Source = $sourceRoot; Started = (Get-Date).ToString('o') } | ConvertTo-Json | Set-Content -LiteralPath $pidPath -Encoding utf8NoBOM
+    @{ ProcessId = $process.Id; Source = $sourceRoot; ExecutablePath = $nodePath; Started = $process.StartTime.ToUniversalTime().ToString('o') } | ConvertTo-Json | Set-Content -LiteralPath $pidPath -Encoding utf8NoBOM
+    $ready = $false
+    for ($attempt = 0; $attempt -lt 50; $attempt++) {
+        Start-Sleep -Milliseconds 100
+        $process.Refresh()
+        if ($process.HasExited) { throw 'Classroom startup failed. Inspect Local Classroom Data/Server Errors.log.' }
+        $output = Get-Content -LiteralPath (Join-Path $dataRoot 'Server Output.log') -Raw -ErrorAction SilentlyContinue
+        if ($output -and $output.Contains('Classroom ready:')) { $ready = $true; break }
+    }
+    if (-not $ready) { throw 'Classroom startup was not confirmed. Inspect Local Classroom Data/Server Output.log.' }
 }
 $url = 'http://127.0.0.1:' + $settings.port + '/progress'
 Write-Output ('Classroom address: ' + $url)
