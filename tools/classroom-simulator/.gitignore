@@ -1,0 +1,10 @@
+Local Classroom Data/
+*.db
+*.db-shm
+*.db-wal
+*.lock
+*.tmp
+node_modules/
+.env
+.env.*
+!.env.example
