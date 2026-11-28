@@ -1,0 +1,73 @@
+[
+  {
+    "resource_id": 1,
+    "name": "lab-api",
+    "environment": "lab",
+    "owner": "alex",
+    "region": "westus3",
+    "kind": "container-app"
+  },
+  {
+    "resource_id": 2,
+    "name": "lab-worker",
+    "environment": "lab",
+    "owner": "",
+    "region": "westus3",
+    "kind": "container-app"
+  },
+  {
+    "resource_id": 3,
+    "name": "lab-storage",
+    "environment": "lab",
+    "owner": null,
+    "region": "westus3",
+    "kind": "storage"
+  },
+  {
+    "resource_id": 4,
+    "name": "lab-logs",
+    "environment": "lab",
+    "region": "westus3",
+    "kind": "monitoring"
+  },
+  {
+    "resource_id": 5,
+    "name": "production-api",
+    "environment": "production",
+    "owner": "",
+    "region": "westus3",
+    "kind": "container-app"
+  },
+  {
+    "resource_id": 6,
+    "name": "lab-recovery",
+    "environment": "lab",
+    "owner": "   ",
+    "region": "westus3",
+    "kind": "backup"
+  },
+  {
+    "resource_id": 7,
+    "name": "lab-network",
+    "environment": "lab",
+    "owner": "taylor",
+    "region": "westus3",
+    "kind": "network"
+  },
+  {
+    "resource_id": 8,
+    "name": "production-data",
+    "environment": "production",
+    "owner": "sam",
+    "region": "westus3",
+    "kind": "storage"
+  },
+  {
+    "resource_id": 9,
+    "name": "lab-archive",
+    "environment": "lab",
+    "owner": "morgan",
+    "region": "westus3",
+    "kind": "storage"
+  }
+]

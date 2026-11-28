@@ -1,0 +1,50 @@
+[
+  {
+    "incident_id": 101,
+    "resource_id": 1,
+    "status": "open",
+    "category": "availability"
+  },
+  {
+    "incident_id": 102,
+    "resource_id": 1,
+    "status": "closed",
+    "category": "configuration"
+  },
+  {
+    "incident_id": 103,
+    "resource_id": 2,
+    "status": "open",
+    "category": "configuration"
+  },
+  {
+    "incident_id": 104,
+    "resource_id": 2,
+    "status": "open",
+    "category": "performance"
+  },
+  {
+    "incident_id": 105,
+    "resource_id": 4,
+    "status": "closed",
+    "category": "configuration"
+  },
+  {
+    "incident_id": 106,
+    "resource_id": 5,
+    "status": "open",
+    "category": "availability"
+  },
+  {
+    "incident_id": 107,
+    "resource_id": 7,
+    "status": "open",
+    "category": "connectivity"
+  },
+  {
+    "incident_id": 108,
+    "resource_id": 8,
+    "status": "closed",
+    "category": "access"
+  }
+]
